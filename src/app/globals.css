@@ -1,0 +1,71 @@
+/* === GOOGLE FONT IMPORT === */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap');
+
+/* === TAILWIND IMPORT === */
+@import "tailwindcss";
+
+/* === ROOT THEME VARIABLES === */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --font-oswald: 'Oswald', sans-serif;
+
+  /* Desktop/Large Screen Scroll Speed */
+  --scroll-duration: 22s;
+}
+
+/* MOBILE SPEED (slower for smaller cards/screens) */
+/* Applies to screens <= 640px wide */
+@media (max-width: 640px) {
+  :root {
+    --scroll-duration: 35s;
+    /* Increased duration makes it slower */
+  }
+}
+
+/* DARK MODE (Included for completeness, though background is white in the component) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========================= */
+/* RESPONSIVE AUTO-SCROLLING */
+/* ========================= */
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    /* Scroll full width of the duplicated content */
+    transform: translateX(calc(-50%));
+  }
+}
+
+.animate-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  /* Duration is now controlled by the responsive --scroll-duration variable */
+  animation: scroll var(--scroll-duration) linear infinite;
+  will-change: transform;
+}
+
+.animation-pause {
+  animation-play-state: paused !important;
+}
+
+/* Ensure the horizontal scroll area is hidden */
+.scroll-wrapper {
+  overflow-x: hidden;
+  padding-top: 2rem;
+}

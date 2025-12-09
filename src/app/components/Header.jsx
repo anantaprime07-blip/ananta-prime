@@ -124,11 +124,10 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       <div
-        className={`md:hidden transition-all duration-400 ease-in-out absolute w-full top-full ${
-          mobileMenuOpen
+        className={`md:hidden transition-all duration-400 ease-in-out absolute w-full top-full ${mobileMenuOpen
             ? "max-h-96 opacity-100 visible"
             : "max-h-0 opacity-0 invisible"
-        } bg-[#0B0E3C] text-right px-4 sm:px-6 overflow-hidden ${scrolled ? 'rounded-b-3xl' : ''}`}
+          } bg-[#0B0E3C] text-right px-4 sm:px-6 overflow-hidden ${scrolled ? 'rounded-b-3xl' : ''}`}
       >
         <ul className="py-3 sm:py-4 space-y-2 sm:space-y-3">
           {mobileNavItems.map((item) => (
